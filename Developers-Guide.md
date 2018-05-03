@@ -152,7 +152,7 @@ read_bond_length_interaction(
 この関数はTOMLファイルのテーブル（`toml::Table`）を受け取って、ポテンシャルの名前を受け取り、適切な関数を読んでいます。なので、追加したいポテンシャルの名前を決め（今回は`Quartic`にします）、同様の分岐を`else if`の中に付け加えてください。
 
 ```cpp
-    if(potential == "Quartic")
+    else if(potential == "Quartic")
     {
         using potential_t = QuarticPotential<traitsT>;
         return make_unique<BondLengthInteraction<traitsT, potential_t>>(
