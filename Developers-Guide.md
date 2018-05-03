@@ -16,7 +16,7 @@
 
 ```cpp
 template<typename traitsT>
-class QarticPotential
+class QuarticPotential
 {
   public:
     typedef typename traitsT::real_type real_type;
@@ -29,12 +29,12 @@ class QarticPotential
 
 ```cpp
 template<typename traitsT>
-class QarticPotential
+class QuarticPotential
 {
   public:
     typedef typename traitsT::real_type real_type;
 
-    QarticPotential(const real_type k, const real_type r_0)
+    QuarticPotential(const real_type k, const real_type r_0)
         : k_(k), r_0_(r_0)
     {}
 
@@ -49,12 +49,12 @@ class QarticPotential
 
 ```cpp
 template<typename traitsT>
-class QarticPotential
+class QuarticPotential
 {
   public:
     typedef typename traitsT::real_type real_type;
 
-    QarticPotential(const real_type k, const real_type r_0)
+    QuarticPotential(const real_type k, const real_type r_0)
         : k_(k), r_0_(r_0)
     {}
 
@@ -78,16 +78,16 @@ class QarticPotential
 };
 ```
 
-残りは、系全体のパラメータ（温度やイオン濃度など）が変化した時のための`update`関数と、このポテンシャルの名前を取得するための`name`関数だけです。これらの関数は特に何もしないので、そのまま書いてしまいましょう。
+残りは、系全体のパラメータ（温度やイオン濃度など）が変化した時のための`update`関数と、このポテンシャルの名前を取得するための`name`関数だけです。今回はこれらの関数は特に何もしないので、そのまま書いてしまいましょう。
 
 ```cpp
 template<typename traitsT>
-class QarticPotential
+class QuarticPotential
 {
   public:
     typedef typename traitsT::real_type real_type;
 
-    QarticPotential(const real_type k, const real_type r_0)
+    QuarticPotential(const real_type k, const real_type r_0)
         : k_(k), r_0_(r_0)
     {}
 
@@ -107,7 +107,7 @@ class QarticPotential
     }
 
     void update(const system_type&, const real_type) const noexcept {return;}
-    const char* name() const noexcept {return "Qartic";}
+    const char* name() const noexcept {return "Quartic";}
 
   private:
     real_type k_, r_0_;
@@ -118,4 +118,38 @@ class QarticPotential
 
 ### ファイル入力
 
-WIP
+次は、入力ファイルからこのポテンシャルを指定できるようにしましょう。
+そのためには、`mjolnir/input/read_potential.hpp`と、`mjolnir/input/read_interaction.hpp`を編集する必要があります。
+
+`read_potential.hpp`では、それぞれのポテンシャルのパラメータを読むための方法が定義されています。`read_interaction.hpp`では、`BondLengthInteraction`などが、使うポテンシャルの名前を読み、`read_potential.hpp`で定義されている関数を呼び出しています。
+
+ではまず`read_interaction.hpp`で、`BondLengthInteraction`と`QuarticPotential`の組み合わせを読み込めるようにしましょう。
+`mjolnir/input/read_interaction.hpp`を好きなエディタで開いてみてください。最初に様々なポテンシャルを`include`していますが、コード部分に入るとすぐに、以下のような関数が見つかると思います。
+
+```cpp
+template<typename traitsT>
+std::unique_ptr<LocalInteractionBase<traitsT>>
+read_bond_length_interaction(
+    const typename LocalInteractionBase<traitsT>::connection_kind_type kind,
+    const toml::Table& local)
+{
+    // TOMLテーブル内のpotential名を取り出す
+    const auto potential = toml::get<std::string>(
+            toml_value_at(local, "potential", "[forcefield.local]"));
+
+    if(potential == "Harmonic")
+    {
+        using potential_t = HarmonicPotential<traitsT>;
+        // read_potential.hppで定義されているread_harmonic_potentialを呼び出す
+        return make_unique<BondLengthInteraction<traitsT, potential_t>>(
+            kind, read_harmonic_potential<traitsT, 2>(local));
+    }
+    else if
+    ...
+```
+
+この関数はTOMLファイルのテーブル（`toml::Table`）を受け取って、ポテンシャルの名前を受け取り、適切な関数を読んでいます。なので、追加したいポテンシャルの名前を決め（今回は`Quartic`です）、同様の分岐を`else if`の中に付け加えてください。
+
+続いて、`read_potential.hpp`で実際にパラメータを読む関数を付け足しましょう。
+
+To be written
