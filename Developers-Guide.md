@@ -106,7 +106,7 @@ class QuarticPotential
         return 4 * k_ * dr * dr * dr;
     }
 
-    void update(const system_type&, const real_type) const noexcept {return;}
+    void update(const System<traitsT>&, const real_type) const noexcept {return;}
     const char* name() const noexcept {return "Quartic";}
 
   private:
@@ -114,6 +114,7 @@ class QuarticPotential
 };
 ```
 
+あとは、必要なincludeファイル（`<mjolnir/core/System.hpp>`と、他にもし必要なら`<cmath>`などです）と、`namespace mjolnir`、そしてInclude guardを追加して完成です。
 このようなクラスの実例には、例えば`mjolnir/potential/local/HarmonicPotential.hpp`を見てください。
 
 ### ファイル入力
