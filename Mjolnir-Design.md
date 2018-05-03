@@ -1,3 +1,5 @@
+[English][1]
+
 # Mjolnir
 
 Mjolnirは、C++11で書かれたMDシミュレーション用パッケージです。
@@ -105,3 +107,5 @@ Mjolnirは、普通でない分子力場の実装を簡単にするために、�
 * Copyright (c) Toru Niina 2018
 
 all rights reserved.
+
+[1]:https://github.com/ToruNiina/Mjolnir/wiki/Mjolnir-Design-(EN)
