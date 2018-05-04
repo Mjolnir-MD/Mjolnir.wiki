@@ -120,6 +120,22 @@ class QuarticPotential
 ### ファイル入力
 
 次は、入力ファイルからこのポテンシャルを指定できるようにしましょう。
+`LocalInteraction`は、以下のような入力形式になっています。
+
+```toml
+[[forcefields.local]]
+interaction = "BondLength"
+potential = "Quartic" # 今回作ったポテンシャルの名前を決めます。
+topology  = "bond"
+parameters = [
+# 粒子iとjの間にかかるポテンシャルのr0とkを決めます。
+{indices = [0, 1], native = 3.8, k = 10.0},
+{indices = [1, 2], native = 3.8, k = 10.0},
+# ...
+]
+```
+
+この形式でポテンシャルを読み込めるようにしましょう。
 そのためには、`mjolnir/input/read_potential.hpp`と、`mjolnir/input/read_interaction.hpp`を編集する必要があります。
 
 `read_potential.hpp`では、それぞれのポテンシャルのパラメータを読むための方法が定義されています。`read_interaction.hpp`では、`BondLengthInteraction`などが、使うポテンシャルの名前を読み、`read_potential.hpp`で定義されている関数を呼び出しています。
@@ -161,5 +177,87 @@ read_bond_length_interaction(
 ```
 
 続いて、`read_potential.hpp`で実際にパラメータを読む関数を付け足しましょう。
+`LocalInteraction`は、「ある粒子間に」「あるパラメータで」定義されるので、粒子のインデックスとパラメータのペアを読み込むことになります。
+パラメータは先ほど定義した`QuarticPotential`クラスそのものに渡されます。
+ここで粒子のインデックスは、結合長ポテンシャルなら2つ、結合角ポテンシャルなら3つ、二面角ポテンシャルなら4つと変化するので、`std::array<std::size_t, N>`で表現されます。この`N`は`read_interaction`で渡されています。
 
-To be written
+```cpp
+        return make_unique<BondLengthInteraction<traitsT, potential_t>>(
+            kind, read_quartic_potential<traitsT, 2>(local));
+//                                                ^
+```
+
+よって入力される情報の単位は、`std::pair<std::array<std::size_t, N>, QuarticPotential<traitsT>>`ということになります。
+さらに、`LocalInteraction`は通常、多くの粒子のペアの間に定義されるものなので、`read_quartic_potential`は`std::vector<std::pair<...>>`を返します。なので、関数の型は以下のようになります。
+
+```cpp
+template<typename traitsT, std::size_t N>
+std::vector<std::pair<std::array<std::size_t, N>, QuarticPotential<traitsT>>>
+read_quartic_potential(const toml::Table& local)
+{
+    ...
+}
+```
+
+この返り値が以下の入力に対応していることはもうお気付きでしょう。
+
+```toml
+parameters = [
+# 粒子番号とパラメータ
+{indices = [0, 1], native = 3.8, k = 10.0},
+# ...の配列
+]
+```
+
+では、中身を書いていきましょう。まず、TOMLファイルの`parameters`という変数を配列として取り出します。
+
+```cpp
+template<typename traitsT, std::size_t N>
+std::vector<std::pair<std::array<std::size_t, N>, QuarticPotential<traitsT>>>
+read_quartic_potential(const toml::Table& local)
+{
+    const auto& params = toml_value_at(local, "parameters",
+        "[forcefield.local] for Quartic potential"
+        ).cast<toml::value_t::Array>();
+}
+```
+
+そして、その中身を読んで`std::vector`に格納し、返します。`parameters`の一つ一つの要素はTOMLのインラインテーブルなので、それぞれ`Table`に変換し、そこから`toml::get`を使って必要な値を取り出して`std::vector`に`push_back`していけば済みます。
+
+```cpp
+template<typename traitsT, std::size_t N>
+std::vector<std::pair<std::array<std::size_t, N>, QuarticPotential<traitsT>>>
+read_quartic_potential(const toml::Table& local)
+{
+    const auto& params = toml_value_at(local, "parameters",
+        "[forcefield.local] for Quartic potential"
+        ).cast<toml::value_t::Array>();
+
+    std::vector<std::pair<
+        std::array<std::size_t, N>, QuarticPotential<traitsT>
+        >> retval;
+
+    for(const auto& item : params)
+    {
+        using indices_t = std::array<std::size_t, N>;
+        using real_type = typename traitsT::real_type;
+
+        const auto& parameter = item.cast<toml::value_t::Table>();
+        auto indices = toml::get<indices_t>(toml_value_at(parameter, "indices",
+                "element of [[parameters]] in quartic potential"));
+        auto r0 = toml::get<real_type>(toml_value_at(parameter, "native",
+                "element of [[parameters]] in quartic potential"));
+        auto k  = toml::get<real_type>(toml_value_at(parameter, "k",
+                "element of [[parameters]] in quartic potential"));
+
+        retval.push_back(std::make_pair(indices, QuarticPotential<traitsT>(k, r0)));
+    }
+    return retval;
+}
+```
+
+これで終わりです。新しい結合長ポテンシャルが使えるようになりました。
+
+さらに、ここまでは言及しませんでしたが、`read_quartic_potential`は結合長のみならず結合角、二面角相互作用からもそのまま呼び出せます。唯一の違いはかかる粒子の数が異なることですが、それは`read_interaction`から`read_quartic_potential`を呼ぶ時の`template`引数`N`で指定されるので、`read_quartic_potential`を変更する必要はありません。追加したい場合は、今回結合長について行ったのと同じく、結合角、二面角相互作用に対して`else if(potential == "Quartic")`節を追加するだけで完了です。
+
+なので、タイトルでは「新規な結合長ポテンシャルの追加」と言っていましたが、これは実質新規なポテンシャルを`Local`相互作用の全てに追加する方法です。Local相互作用のためのポテンシャルを定義して読み込めるようにするだけで、自然に全ての`Local`相互作用から使えるようになっているのが、Mjolnirの特徴です。
