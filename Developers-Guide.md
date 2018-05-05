@@ -1,3 +1,5 @@
+[English][1]
+
 # Developer's Guide
 
 ここでは、新たに分子力場を追加するための説明をします。
@@ -261,3 +263,5 @@ read_quartic_potential(const toml::Table& local)
 さらに、ここまでは言及しませんでしたが、`read_quartic_potential`は結合長のみならず結合角、二面角相互作用からもそのまま呼び出せます。唯一の違いはかかる粒子の数が異なることですが、それは`read_interaction`から`read_quartic_potential`を呼ぶ時の`template`引数`N`で指定されるので、`read_quartic_potential`を変更する必要はありません。追加したい場合は、今回結合長について行ったのと同じく、結合角、二面角相互作用に対して`else if(potential == "Quartic")`節を追加するだけで完了です。
 
 なので、タイトルでは「新規な結合長ポテンシャルの追加」と言っていましたが、これは実質新規なポテンシャルを`Local`相互作用の全てに追加する方法です。Local相互作用のためのポテンシャルを定義して読み込めるようにするだけで、自然に全ての`Local`相互作用から使えるようになっているのが、Mjolnirの特徴です。
+
+[1]:https://github.com/ToruNiina/Mjolnir/wiki/Developers-Guide-(EN)
