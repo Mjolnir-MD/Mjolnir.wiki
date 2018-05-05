@@ -1,6 +1,6 @@
 [日本語][1]
 
-Mjolnir is a package for **Molecular Dynamics** simulation written in C++11.
+Mjolnir is a package for **Molecular Simulation** written in C++11.
 
 Mjolnir can perform _unconventional_ molecular simulations. Thus, it is designed to allow users to easily implement their own molecular force fields and/or interactions without compromising the speed.
 
