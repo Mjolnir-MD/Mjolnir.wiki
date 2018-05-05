@@ -9,4 +9,4 @@ Mjolnirは _普通でない_ 分子シミュレーションを実行すること
 [1]:https://github.com/ToruNiina/Mjolnir/wiki/Home-(EN)
 [2]:https://github.com/ToruNiina/Mjolnir/wiki/Mjolnir-Design
 [3]:https://github.com/ToruNiina/Mjolnir/wiki/Tutorial
-[4]:https://github.com/ToruNiina/Mjolnir/wiki/Tutorial
+[4]:https://github.com/ToruNiina/Mjolnir/wiki/Developers-Guide
