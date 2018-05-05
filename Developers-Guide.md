@@ -9,6 +9,7 @@
 結合長にかかるポテンシャルとして、新規な関数を導入したいとしましょう。例えば、結合距離`r`に対して以下のような関数を使ってみることにします。
 
 `V(r) = k * (r - r_0)^4`
+<a href="https://www.codecogs.com/eqnedit.php?latex=V(r)&space;=&space;k&space;(r&space;-&space;r_0)^4" target="_blank"><img src="https://latex.codecogs.com/gif.latex?V(r)&space;=&space;k&space;(r&space;-&space;r_0)^4" title="V(r) = k (r - r_0)^4" /></a>
 
 結合長に関する相互作用はすでに実装されているので（詳細は[Design](https://github.com/ToruNiina/Mjolnir/wiki/Mjolnir-Design)を参照）、必要なのはこの関数系を表現する`Potential`クラスだけです。そしてそのクラスは、この関数のパラメータを格納し、関数の値とその微分の値を計算できる必要があります。
 
