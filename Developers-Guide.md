@@ -13,7 +13,7 @@
 <a href="https://www.codecogs.com/eqnedit.php?latex=V(r)&space;=&space;k&space;(r&space;-&space;r_0)^4" target="_blank"><img src="https://latex.codecogs.com/gif.latex?V(r)&space;=&space;k&space;(r&space;-&space;r_0)^4" title="V(r) = k (r - r_0)^4" /></a>
 </p>
 
-結合長に関する相互作用はすでに実装されているので（詳細は[Design](https://github.com/ToruNiina/Mjolnir/wiki/Mjolnir-Design)を参照）、必要なのはこの関数系を表現する`Potential`クラスだけです。そしてそのクラスは、この関数のパラメータを格納し、関数の値とその微分の値を計算できる必要があります。
+結合長に関する相互作用はすでに実装されているので（詳細は[Design](https://github.com/ToruNiina/Mjolnir/wiki/Design)を参照）、必要なのはこの関数系を表現する`Potential`クラスだけです。そしてそのクラスは、この関数のパラメータを格納し、関数の値とその微分の値を計算できる必要があります。
 
 ### ポテンシャルの実装
 
