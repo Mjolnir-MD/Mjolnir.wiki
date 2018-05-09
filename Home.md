@@ -7,6 +7,6 @@ Mjolnirは _普通でない_ 分子シミュレーションを実行すること
 ここでは、その[設計思想][2]、ソフトウェアとしての[使い方][3]、新たな[力場の追加方法][4]を紹介します。
 
 [1]:https://github.com/ToruNiina/Mjolnir/wiki/Home-(EN)
-[2]:https://github.com/ToruNiina/Mjolnir/wiki/Mjolnir-Design
+[2]:https://github.com/ToruNiina/Mjolnir/wiki/Design
 [3]:https://github.com/ToruNiina/Mjolnir/wiki/Tutorial
 [4]:https://github.com/ToruNiina/Mjolnir/wiki/Developers-Guide
