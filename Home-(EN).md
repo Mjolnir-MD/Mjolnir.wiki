@@ -7,6 +7,6 @@ Mjolnir can perform _unconventional_ molecular simulations. Thus, it is designed
 Here, we will explain the [design philosophy][2], how to [use it][3], and how to [add a new force field][4].
 
 [1]:https://github.com/ToruNiina/Mjolnir/wiki
-[2]:https://github.com/ToruNiina/Mjolnir/wiki/Mjolnir-Design-(EN)
-[3]:https://github.com/ToruNiina/Mjolnir/wiki/Tutorial
-[4]:https://github.com/ToruNiina/Mjolnir/wiki/Tutorial
+[2]:https://github.com/ToruNiina/Mjolnir/wiki/Design-(EN)
+[3]:https://github.com/ToruNiina/Mjolnir/wiki/Tutorial-(EN)
+[4]:https://github.com/ToruNiina/Mjolnir/wiki/Developers-Guide-(EN)
