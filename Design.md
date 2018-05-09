@@ -138,4 +138,4 @@ Mjolnirの目標は明快さと利便性です。ほとんどの場合、疎結�
 
 以上全てのクラスには、`template`パラメータとして`SimulatorTraits`が渡されています。このクラスは、全てのクラスに共通して渡される`template`パラメータを一纏めにしたものです。そのような`template`パラメータとしては、浮動小数点数の型（`float`、`double`等）やベクトル型、境界条件型（`BoundaryCondition`クラスです）などがあります。また、並列化の方法などもこのクラスによってディスパッチされます。
 
-[1]:https://github.com/ToruNiina/Mjolnir/wiki/Mjolnir-Design-(EN)
+[1]:https://github.com/ToruNiina/Mjolnir/wiki/Design-(EN)
