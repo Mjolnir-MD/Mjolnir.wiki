@@ -4,7 +4,7 @@
 
 ここでは、新たに分子力場を追加するための説明をします。
 
-## 新規な結合長ポテンシャル
+## 新規な`local`ポテンシャル
 
 結合長にかかるポテンシャルとして、新規な関数を導入したいとしましょう。例えば、結合距離`r`に対して以下のような関数を使ってみることにします。
 
@@ -134,8 +134,8 @@ potential = "Quartic" # 今回作ったポテンシャルの名前を決めま�
 topology  = "bond"
 parameters = [
 # 粒子iとjの間にかかるポテンシャルのr0とkを決めます。
-{indices = [0, 1], native = 3.8, k = 10.0},
-{indices = [1, 2], native = 3.8, k = 10.0},
+{indices = [0, 1], eq = 3.8, k = 10.0},
+{indices = [1, 2], eq = 3.8, k = 10.0},
 # ...
 ]
 ```
@@ -209,7 +209,7 @@ read_quartic_potential(const toml::Table& local)
 ```toml
 parameters = [
 # 粒子番号とパラメータ
-{indices = [0, 1], native = 3.8, k = 10.0},
+{indices = [0, 1], eq = 3.8, k = 10.0},
 # ...の配列
 ]
 ```
@@ -250,7 +250,7 @@ read_quartic_potential(const toml::Table& local)
         const auto& parameter = item.cast<toml::value_t::Table>();
         auto indices = toml::get<indices_t>(toml_value_at(parameter, "indices",
                 "element of [[parameters]] in quartic potential"));
-        auto r0 = toml::get<real_type>(toml_value_at(parameter, "native",
+        auto r0 = toml::get<real_type>(toml_value_at(parameter, "eq",
                 "element of [[parameters]] in quartic potential"));
         auto k  = toml::get<real_type>(toml_value_at(parameter, "k",
                 "element of [[parameters]] in quartic potential"));
