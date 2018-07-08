@@ -1,5 +1,18 @@
 [English][1]
 
+# 目次
+
+* [入力ファイルの文法](https://github.com/ToruNiina/Mjolnir/wiki/Tutorial#%E5%85%A5%E5%8A%9B%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E6%96%87%E6%B3%95)
+* [チュートリアル](https://github.com/ToruNiina/Mjolnir/wiki/Tutorial#%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB)
+* [リファレンス](https://github.com/ToruNiina/Mjolnir/wiki/Tutorial#%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9)
+  * [general](https://github.com/ToruNiina/Mjolnir/wiki/Tutorial#general)
+  * [simulator](https://github.com/ToruNiina/Mjolnir/wiki/Tutorial#simulator)
+  * [systems](https://github.com/ToruNiina/Mjolnir/wiki/Tutorial#systems)
+  * [forcefields](https://github.com/ToruNiina/Mjolnir/wiki/Tutorial#forcefields)
+  * [parameters](https://github.com/ToruNiina/Mjolnir/wiki/Tutorial#parameters)
+
+* [参考文献](https://github.com/ToruNiina/Mjolnir/wiki/Tutorial#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE)
+
 # 入力ファイルの文法
 
 チュートリアルを始める前に、Mjolnirが受け取る入力ファイルの文法についてお話しておきます。
@@ -23,15 +36,15 @@ what   = ["apple", "banana", "peach"]
 
 TOMLファイルは全体が名前と値を結びつけるテーブルとして構成されています。そしてその値には以下の型が存在します。
 
-| 型 | 例 |
-|:---|:---|
-| 文字列 （Unicode）  | `"foobar"` |
-| 整数 （符号あり64bit） | `-100_000` |
-| 浮動小数点数 （倍精度、IEEE754に従う） | `3.142_592_653_589`|
-| 真偽値 | `true`または`false`      |
-| 日時   | `1979-05-27 07:32:00Z` |
-| 配列   | `[1, 2, 3, 4, 5]` |
-| テーブル | `{num = 42, name = "foo"}`（1行で書く場合） |
+| 型 | 例 | 備考 |
+|:---|:---|:----|
+| 文字列 （Unicode）    | `"foobar"` | 改行する場合、`"""`を使う |
+| 整数 （符号あり64bit）  | `-100_000` | アンダースコア（`_`）を区切り文字に使って良い |
+| 浮動小数点数 （倍精度） | `3.142_592_653_589`| 小数点（`.`）、指数表記（`e`）、あるいはその両方を用いる |
+| 真偽値 | `true`または`false`      | |
+| 日時   | `1979-05-27 07:32:00Z` | |
+| 配列   | `[1, 2, 3, 4, 5]` | 末尾にコンマを入れてもよい。要素の間での改行は自由 |
+| テーブル | `{num = 42, name = "foo"}`（1行で書く場合） | 末尾にコンマを入れてもよい |
 
 そう、テーブルも一つの型です。これはどういうことかというと、テーブルの中でテーブルを定義することも、テーブルの配列を作ることもできるということです。
 
