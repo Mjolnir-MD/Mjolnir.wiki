@@ -97,7 +97,7 @@ Mjolnirの入力ファイルには、大きく分けて5種類のテーブルが
 ```toml
 [general]
 precision     = "double"    # "double" または "single"。それぞれ、倍精度、単精度浮動小数点を使います。
-boundary      = "Unlimited" # "Unlimited" または "PeriodicCube"。境界なし、または直方体の境界を使います。
+boundary      = "Unlimited" # "Unlimited" または "PeriodicCuboid"。境界なし、または直方体の境界を使います。
 output_prefix = "result"    # 出力ファイルの名前を決めます。実際に出力されるのはこれに拡張子が付いたものです。
 output_path   = "./"        # 出力する場所です。POSIXを仮定しています。
 ```
