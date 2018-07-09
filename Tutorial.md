@@ -288,13 +288,13 @@ parameters  = [
 | Interaction   | Potential             | 参考文献等 |
 |:--------------|:----------------------|----------:|
 | BondLength    | Harmonic              | 汎用      |
+|               | Gaussian              | 汎用(2,3等)|
 |               | Go1012Contact         | 1,2,3     |
-|               | AICG2PlusAngle        | 2,3       |
 | BondAngle     | Harmonic              | 汎用      |
 |               | FlexibleLocalAngle    | 4         |
 | DihedralAngle | Harmonic              | 汎用      |
+|               | Gaussian              | 汎用(2,3等)|
 |               | ClementiDihedral      | 1         |
-|               | AICG2PlusDihedral     | 2,3       |
 |               | FlexibleLocalDihedral | 4         |
 
 それぞれどのようなパラメータを指定するかは、個々のページを参照して下さい（製作途中）。
